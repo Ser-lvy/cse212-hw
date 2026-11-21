@@ -30,10 +30,28 @@ public class LinkedList : IEnumerable<int>
     /// <summary>
     /// Insert a new node at the back (i.e. the tail) of the linked list.
     /// </summary>
+    
+        // TODO Problem 1
     public void InsertTail(int value)
     {
-        // TODO Problem 1
+    // Create a new node
+        Node newNode = new(value);
+
+    // If the list is empty, point both head and tail to the new node.
+        if (_tail is null)
+        {
+            _head = newNode;
+            _tail = newNode;
+        }
+    // If the list is not empty, connect the new node to the current tail.
+        else
+        {
+         newNode.Prev = _tail; // Connect new node to the previous tail
+            _tail.Next = newNode; // Connect previous tail to the new node
+            _tail = newNode; // Update tail to point to the new node
+        }
     }
+    
 
 
     /// <summary>
@@ -62,10 +80,24 @@ public class LinkedList : IEnumerable<int>
     /// <summary>
     /// Remove the last node (i.e. the tail) of the linked list.
     /// </summary>
+    
+     // TODO Problem 2
     public void RemoveTail()
     {
-        // TODO Problem 2
+    // If the list has only one item or is empty, set head and tail to null.
+        if (_head == _tail)
+        {
+            _head = null;
+            _tail = null;
+        }
+    // If the list has more than one item, update the tail.
+        else if (_tail is not null)
+        {
+            _tail.Prev!.Next = null; // Disconnect the last node
+            _tail = _tail.Prev; // Update tail to point to the previous node
+        }
     }
+    
 
     /// <summary>
     /// Insert 'newValue' after the first occurrence of 'value' in the linked list.
@@ -106,18 +138,66 @@ public class LinkedList : IEnumerable<int>
     /// <summary>
     /// Remove the first node that contains 'value'.
     /// </summary>
+    
+        // TODO Problem 3
     public void Remove(int value)
     {
-        // TODO Problem 3
+        // Start searching from the head of the list.
+        Node? curr = _head;
+
+        while (curr is not null)
+        {
+            // Check whether the current node contains the value.
+            if (curr.Data == value)
+            {
+                // If the matching node is the head, use RemoveHead.
+                if (curr == _head)
+                {
+                    RemoveHead();
+                }
+                // If the matching node is the tail, use RemoveTail.
+                else if (curr == _tail)
+                {
+                    RemoveTail();
+                }
+                // Otherwise, disconnect the matching node.
+                else
+                {
+                    curr.Prev!.Next = curr.Next;
+                    curr.Next!.Prev = curr.Prev;
+                }
+
+                return; // Stop searching after removing the first match.
+            }
+
+            // Move to the next node.
+            curr = curr.Next;
+        }
     }
 
     /// <summary>
     /// Search for all instances of 'oldValue' and replace the value to 'newValue'.
     /// </summary>
+    
+        // TODO Problem 4
     public void Replace(int oldValue, int newValue)
     {
-        // TODO Problem 4
+        // Start searching from the head of the list.
+        Node? curr = _head;
+
+        while (curr is not null)
+        {
+            // Check whether the current node contains oldValue.
+            if (curr.Data == oldValue)
+            {
+                curr.Data = newValue; // Replace oldValue with newValue.
+            }
+
+            // Continue searching through the entire list.
+            curr = curr.Next;
+        }
     }
+    
 
     /// <summary>
     /// Yields all values in the linked list
@@ -144,11 +224,22 @@ public class LinkedList : IEnumerable<int>
     /// <summary>
     /// Iterate backward through the Linked List
     /// </summary>
+
+    
+        // TODO Problem 5
     public IEnumerable Reverse()
     {
-        // TODO Problem 5
-        yield return 0; // replace this line with the correct yield return statement(s)
+        // Start at the end of the list since we are moving backwards.
+        var curr = _tail;
+
+        while (curr is not null)
+        {
+            yield return curr.Data; // Provide the current value.
+            curr = curr.Prev; // Move backwards to the previous node.
+        }
     }
+
+    
 
     public override string ToString()
     {
