@@ -11,7 +11,11 @@ public class Node
 
     public void Insert(int value)
     {
-        // TODO Start Problem 1
+        // Problem 1: Insert Unique Values Only
+
+        // If the value already exists, do nothing.
+        if (value == Data)
+            return;
 
         if (value < Data)
         {
@@ -33,13 +37,31 @@ public class Node
 
     public bool Contains(int value)
     {
-        // TODO Start Problem 2
-        return false;
+        // Problem 2: Contains
+
+        // If the value matches this node, return true.
+        if (value == Data)
+            return true;
+
+        // Search the left subtree.
+        if (value < Data)
+        {
+            return Left != null && Left.Contains(value);
+        }
+
+        // Search the right subtree.
+        return Right != null && Right.Contains(value);
     }
 
     public int GetHeight()
     {
-        // TODO Start Problem 4
-        return 0; // Replace this line with the correct return statement(s)
+        // Problem 4: Tree Height
+
+        // Get the height of the left and right subtrees.
+        int leftHeight = Left?.GetHeight() ?? 0;
+        int rightHeight = Right?.GetHeight() ?? 0;
+
+        // Return 1 plus the height of the taller subtree.
+        return 1 + Math.Max(leftHeight, rightHeight);
     }
 }

@@ -80,12 +80,25 @@ public class BinarySearchTree : IEnumerable<int>
 
     private void TraverseBackward(Node? node, List<int> values)
     {
-        // TODO Problem 3
+        // Problem 3: Traverse Backwards
+
+        if (node is not null)
+        {
+            // First visit the right subtree.
+            TraverseBackward(node.Right, values);
+
+            // Then add the current node.
+            values.Add(node.Data);
+
+            // Finally visit the left subtree.
+            TraverseBackward(node.Left, values);
+        }
     }
 
     /// <summary>
     /// Get the height of the tree
     /// </summary>
+
     public int GetHeight()
     {
         if (_root is null)
